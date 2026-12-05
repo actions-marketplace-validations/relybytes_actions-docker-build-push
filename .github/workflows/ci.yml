@@ -15,6 +15,9 @@ jobs:
   lint:
     name: Validate action.yml and shellcheck every step
     runs-on: ubuntu-latest
+    # Pull requests from forks never run here: their code would run with this repository's
+    # token and cache. Branches of this repository still run on pull requests.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
 
     steps:
       - name: Checkout
@@ -104,6 +107,9 @@ jobs:
   cache:
     name: Build cache round trip, buildx ${{ matrix.buildx }}
     runs-on: ubuntu-latest
+    # Pull requests from forks never run here: their code would run with this repository's
+    # token and cache. Branches of this repository still run on pull requests.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     timeout-minutes: 20
 
     strategy:
